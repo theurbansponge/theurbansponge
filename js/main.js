@@ -13,7 +13,7 @@
   /* Mobile navigation */
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
-  function closeMenü() {
+  function closeMenu() {
     if (!links || !toggle) { return; }
     links.classList.remove("open");
     toggle.classList.remove("open");
@@ -26,12 +26,12 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
     links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A" || e.target === links) { closeMenü(); }
+      if (e.target.tagName === "A" || e.target === links) { closeMenu(); }
     });
   }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closeMenü();
+      closeMenu();
       if (chatPanel) { chatPanel.classList.remove("is-open"); }
     }
   });
@@ -39,11 +39,11 @@
   /* Back button inside the mobile menu closes it */
   var menuBack = document.getElementById("menuBack");
   if (menuBack) {
-    menuBack.addEventListener("click", closeMenü);
+    menuBack.addEventListener("click", closeMenu);
   }
 
   /* Scroll-reveal animations */
-  var revealEls = document.querySelectorAlle(".reveal");
+  var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(
       function (entries) {
@@ -61,7 +61,7 @@
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* Animiert counters in hero */
+  /* Animated counters in hero */
   function animateCount(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
     var suffix = el.getAttribute("data-suffix") || "";
@@ -76,7 +76,7 @@
     }
     requestAnimationFrame(step);
   }
-  var counters = document.querySelectorAlle(".stat-num");
+  var counters = document.querySelectorAll(".stat-num");
   if ("IntersectionObserver" in window) {
     var cio = new IntersectionObserver(
       function (entries) {
@@ -94,30 +94,30 @@
     counters.forEach(animateCount);
   }
 
-  /* Interaktiv sponge-city principles */
+  /* Interactive sponge-city principles */
   var principleData = {
     retention: {
-      title: "Speicherung",
-      text: "Regenwasser wird vor Ort zwischengespeichert, statt sofort abgeleitet zu werden — das entlastet die Kanalisation bei Starkregen."
+      title: "Retention",
+      text: "Rainwater is temporarily retained on site instead of being drained away immediately — reducing peak loads on urban drainage systems during heavy rainfall."
     },
     infiltration: {
-      title: "Versickerung",
-      text: "Regenwasser versickert über durchlässige Flächen und begrünte Bereiche im Boden, speist das Grundwasser und stellt den natürlichen Wasserkreislauf wieder her."
+      title: "Infiltration",
+      text: "Rainwater seeps into the ground through permeable surfaces and vegetated areas, replenishing groundwater and restoring the natural water cycle."
     },
     storage: {
-      title: "Zwischenspeicherung",
-      text: "Gesammeltes Regenwasser wird in Tanks und Zisternen gespeichert — eine lokale Wasserreserve für Bewässerung und andere geeignete nicht-trinkwassergeeignete Zwecke."
+      title: "Storage",
+      text: "Collected rainwater is stored in tanks and cisterns for later use — a local water reserve for irrigation and other suitable non-potable applications."
     },
     evaporation: {
-      title: "Verdunstung",
-      text: "Wasser gelangt durch Verdunstung und Pflanzentranspiration zurück in die Luft, kühlt das Stadtklima und mildert Hitzeinseln."
+      title: "Evaporation",
+      text: "Water returns to the atmosphere through evaporation and plant transpiration, cooling the urban microclimate and reducing heat island effects."
     },
     reuse: {
-      title: "Wiederverwendung",
-      text: "Gespeichertes Regenwasser wird dort eingesetzt, wo keine Trinkwasserqualität nötig ist — für Bewässerung, Pflanzengießen und andere geeignete Zwecke, und senkt so den Bedarf an Trinkwasser."
+      title: "Reuse",
+      text: "Stored rainwater is used where drinking water quality is not required — for irrigation, plant watering and other suitable purposes, cutting demand on drinking water supplies."
     }
   };
-  var buttons = document.querySelectorAlle(".principle");
+  var buttons = document.querySelectorAll(".principle");
   var titleEl = document.getElementById("principleTitle");
   var textEl = document.getElementById("principleText");
   buttons.forEach(function (btn) {
@@ -132,42 +132,42 @@
     });
   });
 
-  /* Interaktiv city illustration (+ hotspots) */
+  /* Interactive city illustration (+ hotspots) */
   var cityData = {
     greenroof: {
       title: "Green Roof",
-      text: "Extensive und intensive Gründächer halten Regenwasser auf dem Dach zurück, kühlen das Gebäude durch Verdunstung und schaffen neuen Grünraum in der Stadt. Wir planen und installieren sie auf Gewerbe-, Wohn- und öffentlichen Gebäuden."
+      text: "Extensive and intensive green roofs retain rainwater on the roof, cool the building through evaporation and create new green space in the city. We plan and install them on commercial, residential and public buildings."
     },
     cistern: {
-      title: "Zisterne & Regenwassernutzung",
-      text: "Das Fallrohr leitet Regenwasser in eine unterirdische Zisterne. Das gespeicherte Wasser wird für Bewässerung und andere nicht-trinkwassergeeignete Zwecke wiederverwendet — ein Überlauf lässt überschüssiges Wasser vor Ort versickern, statt in die Kanalisation zu gelangen."
+      title: "Cistern & Rainwater Reuse",
+      text: "Downpipes lead rainwater into an underground cistern. The stored water is reused for irrigation and other non-potable applications — and an overflow lets surplus water infiltrate locally instead of entering the sewer."
     },
     swale: {
-      title: "Regengarten / Mulde",
-      text: "Bepflanzte Mulden sammeln Abfluss von Straßen und Dächern, speichern ihn kurz und lassen ihn langsam versickern. Der Oberboden filtert Schadstoffe und senkt das lokale Überflutungsrisiko."
+      title: "Rain Garden / Swale",
+      text: "Planted depressions collect runoff from streets and roofs, temporarily store it and let it slowly infiltrate. The topsoil filters pollutants while reducing local flood risk."
     },
     street: {
-      title: "Durchlässige Flächen & Entsiegelung",
-      text: "Durchlässige Pflaster, Kiesflächen und entsiegelte Bereiche ersetzen Asphalt und Beton — Regenwasser versickert im Boden, statt in die Kanalisation abzufließen."
+      title: "Permeable Pavement & Depaving",
+      text: "Permeable pavers, gravel surfaces and unsealed areas replace asphalt and concrete, letting rainwater seep into the ground instead of running off into the sewer."
     },
     tree: {
-      title: "Straßenbäume mit vergrößerten Baumgruben",
-      text: "Bäume mit größeren, entsiegelten Wurzelräumen speichern Regenwasser, spenden Schatten und kühlen durch Verdunstung — das senkt Hitzeinseln und verbessert die Luftqualität."
+      title: "Street Trees with Enlarged Tree Pits",
+      text: "Trees with larger, unsealed root zones store rainwater, provide shade and evaporative cooling — reducing urban heat islands and improving air quality."
     },
     sewer: {
-      title: "Die konventionelle Kanalisation",
-      text: "Ohne Schwammstadt-Maßnahmen wird Regenwasser so schnell wie möglich abgeleitet. Bei Starkregen läuft die Kanalisation über — genau das verhindert das Schwammstadt-Prinzip."
+      title: "The Conventional Sewer",
+      text: "Without sponge city measures, rainwater is drained away as fast as possible. During heavy rainfall the sewer system overflows — that's exactly what the sponge city principle prevents."
     },
     facade: {
       title: "Facade Greening",
-      text: "Kletterpflanzen an Gebäudefassaden fangen Regenwasser auf, kühlen die Fassade durch Verdunstung und verbessern die Luftqualität — eine günstige Maßnahme mit großer Mikroklima-Wirkung."
+      text: "Climbing plants on building walls catch rainwater, cool the facade through evaporation and improve air quality — a low-cost measure with a big microclimate effect."
     },
     barrel: {
       title: "Rain Barrel",
-      text: "Eine einfache Regentonne am Fallrohr sammelt Regenwasser zum Gießen von Pflanzen und Grünflächen — eine kleine Maßnahme, die den Trinkwasserbedarf sichtbar senkt."
+      text: "A simple barrel at the downspout collects rainwater for watering plants and green spaces — a small measure that visibly reduces drinking water demand."
     }
   };
-  var hotspots = document.querySelectorAlle(".hotspot");
+  var hotspots = document.querySelectorAll(".hotspot");
   var cityTitle = document.getElementById("cityTitle");
   var cityText = document.getElementById("cityText");
   hotspots.forEach(function (hs) {
@@ -183,7 +183,7 @@
   });
 
   /* Decorative rain (hero + city photo overlay) — simple CSS drops */
-  var rainContainers = document.querySelectorAlle("#rain, .rain-layer");
+  var rainContainers = document.querySelectorAll("#rain, .rain-layer");
   if (rainContainers.length && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     rainContainers.forEach(function (rain) {
       for (var i = 0; i < 45; i++) {
@@ -208,8 +208,8 @@
   }
 
   /* Project gallery filter */
-  var filterBtns = document.querySelectorAlle(".filter-btn");
-  var galleryCards = document.querySelectorAlle(".gallery-card");
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var galleryCards = document.querySelectorAll(".gallery-card");
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
@@ -246,7 +246,7 @@
     }
   }
 
-  /* Kontaktformular (demo handling) — only exists on contact.html */
+  /* Contact form (demo handling) — only exists on contact.html */
   var form = document.getElementById("contactForm");
   var success = document.getElementById("formSuccess");
   if (form && success) {
@@ -267,124 +267,124 @@
   var chatClose = document.getElementById("chatClose");
   var chatForm = document.getElementById("chatForm");
   var chatText = document.getElementById("chatText");
-  var chatNachrichts = document.getElementById("chatNachrichts");
+  var chatMessages = document.getElementById("chatMessages");
   var chatChips = document.getElementById("chatChips");
 
   var botRules = [
     { topic: "Climate Check", keys: ["climate check", "check", "erstgespräch", "erstberatung", "assessment", "termin", "appointment", "book", "buchen", "meeting", "besuch", "visit"],
-      answer: "Der Klima-Check ist unsere kostenlose Ersteinschätzung Ihres Grundstücks: Versiegelungsanalyse, Regenwasserpotenzial, Vorschläge für Grüne Infrastruktur und ein vorläufiges Angebot. You can book a free 30-minute consultation call directly in the booking widget on the Kontakt page (contact.html#booking) — or take the interactive 10-question quiz via 'Kostenloser Klima-Check' in the menu. Detailed planning is charged separately afterwards.",
+      answer: "The Climate Check is our free initial assessment of your property: surface sealing analysis, rainwater potential, green infrastructure suggestions and a preliminary proposal. You can book a free 30-minute consultation call directly in the booking widget on the Contact page (contact.html#booking) — or take the interactive 10-question quiz via 'Free Climate Check' in the menu. Detailed planning is charged separately afterwards.",
       followup: "The Climate Check covers: 1) sealing analysis, 2) rainwater potential, 3) green infrastructure suggestions, 4) preliminary proposal. After the free check, detailed technical planning is a paid service." },
     { topic: "costs", keys: ["cost", "price", "expensive", "expensiv", "€", "euro", "kosten", "preis", "teuer", "budget", "per m²", "per square", "quadratmeter", "m2", "costs per", "what does", "was kostet"],
-      answer: "Costs depend on property and measures. Illustrative reference: our fictional 10,000 m² Firmen-Schwamm-Campus ≈ €700,000 direct costs (€780,000 contract price, + €18,000/yr maintenance). Rough orientation per m²: depaving/permeable surfaces ≈ €150/m², green roof ≈ €50/m², rain garden ≈ €160/m², cistern ≈ €1,000/m³ installed. Alle figures are illustrative planning assumptions, not quotations — the free Climate Check gives you a realistic estimate for your property.",
+      answer: "Costs depend on property and measures. Illustrative reference: our fictional 10,000 m² Corporate Sponge Campus ≈ €700,000 direct costs (€780,000 contract price, + €18,000/yr maintenance). Rough orientation per m²: depaving/permeable surfaces ≈ €150/m², green roof ≈ €50/m², rain garden ≈ €160/m², cistern ≈ €1,000/m³ installed. All figures are illustrative planning assumptions, not quotations — the free Climate Check gives you a realistic estimate for your property.",
       followup: "Cost drivers: area, soil conditions, roof accessibility, storage volume, local labor rates. Savings come from lower drinking water use, reduced stormwater fees (where applicable) and avoided flood damage." },
     { topic: "services", keys: ["service", "solution", "offer", "green roof", "gründach", "rain garden", "beet", "bioswale", "bioswale", "harvest", "ernten", "permeable", "permeable", "depaving", "entsiegeln", "tree", "baum", "leistung", "angebot", "dach", "garten", "was macht ihr", "what do you do", "was bietet"],
       answer: "We are a full-service provider with five categories: 1) green roofs, 2) rain gardens & bioswales, 3) rainwater harvesting & cisterns, 4) permeable surfaces & depaving, 5) urban green infrastructure (trees, green corridors, facades). We handle everything from site assessment to construction, maintenance and monitoring — one provider, one responsibility.",
-      followup: "Die Kategorien lassen sich kombinieren: Gründach + Zisterne + Bewässerungskreislauf ist z. B. ein klassisches Paket für Bürogebäude." },
+      followup: "Each category can be combined: e.g. a green roof + cistern + irrigation loop is a classic package for office buildings." },
     { topic: "municipalities", keys: ["municipality", "municipalities", "city", "cities", "kommune", "stadt", "staat", "public", "öffentlich", "behörde"],
-      answer: "Kommunen sind eine Kernzielgruppe: Hochwasserschutz, Regenwasserbewirtschaftung, nachhaltige Stadtplanung für Parks, Schulen, Straßen und öffentliche Plätze. Wir koordinieren Genehmigungen, Förderanträge und lokale Akteure — siehe Seite „Kunden“.",
-      followup: "Typische kommunale Projekte: Schulhöfe, öffentliche Plätze, Straßenumbauten mit Mulden und Baumgruben sowie Regenwasserkonzepte auf Quartiersebene." },
+      answer: "Municipalities are a core target group: flood prevention, stormwater management, sustainable urban planning for parks, schools, streets and public squares. We coordinate permits, funding applications and local stakeholders — see the 'Customers' page.",
+      followup: "Typical municipal projects: schoolyards, public squares, street redesigns with swales and tree pits, and district-level rainwater concepts." },
     { topic: "businesses", keys: ["compan", "business", "firm", "developer", "real estate", "firma", "unternehmen", "immobilie", "campus", "b2b", "esg", "csrd", "csr", "nachhaltigkeitsbericht"],
-      answer: "Unser Fokus liegt auf Unternehmen und Projektentwicklern: klimaresiliente Campusse, geringerer Wasserverbrauch, langfristiger Immobilienwert und dokumentierte KPIs für ESG/CSRD-Berichte. Siehe „Kunden“ → Für Unternehmen & Projektentwickler.",
+      answer: "Our main focus is companies and property developers: climate-resilient campuses, lower water consumption, long-term property value and documented KPIs for ESG/CSRD reporting. See 'Customers' → For Businesses & Developers.",
       followup: "For ESG reporting we deliver measured KPIs: rainwater retained (m³/yr), reused (m³/yr), unsealed area (m²), greened area (m²), runoff reduction (%) — included in the project report." },
     { topic: "maintenance", keys: ["maintenance", "care", "wartung", "pflege", "upkeep", "how long do they last", "lebensdauer", "durability", "garantie", "warranty"],
       answer: "Green infrastructure needs long-term care — that's why we offer maintenance contracts (e.g. €18,000/yr for the reference campus): green roof care 2×/year, plant and tree care, cistern and pipe inspections, plus documented monitoring. Typical lifespan: green roofs 30+ years with care, cisterns 50+ years.",
-      followup: "Zur Wartung gehören: Vegetationskontrolle, Entwässerungsprüfung, Sedimententfernung aus Mulden, Pumpen-/Filterkontrolle sowie ein jährlicher Wirkungsbericht mit KPIs." },
+      followup: "Maintenance includes: vegetation checks, drainage inspection, sediment removal from swales, pump/filter checks, and an annual impact report with KPIs." },
     { topic: "contact", keys: ["contact", "email", "phone", "reach", "kontakt", "mail", "telefon", "adresse", "call", "anrufen", "whatsapp", "where are you", "wo seid ihr", "location", "standort", "response", "antwortzeit", "how fast", "wie schnell", "human", "mensch", "echter mensch"],
-      answer: "Sie erreichen uns über das Kontaktformular auf der Seite „Kontakt“, unter hello@theurbansponge.example oder +49 30 000 000 00 (Mo–Fr 9–17 Uhr), Torstraße 1, 10119 Berlin. Response within one business day. Prefer a call? Book a free 30-minute video consultation in the booking widget (Kontakt page, bottom).",
-      followup: "Bei akuten Wasserschäden: Fotos + Wasserstände dokumentieren, dann anrufen — aktive Wassereintritte priorisieren wir." },
+      answer: "You can reach us via the contact form on the Contact page, at hello@theurbansponge.example or +49 30 000 000 00 (Mon–Fri 9–17), Torstraße 1, 10119 Berlin. Response within one business day. Prefer a call? Book a free 30-minute video consultation in the booking widget (Contact page, bottom).",
+      followup: "For urgent flood damage: document photos + water levels, then call us — we prioritize active water ingress cases." },
     { topic: "video", keys: ["video", "watch", "film", "regenrinne", "downspout", "abspielen", "film", "ansehen"],
-      answer: "Auf der Seite „Die Schwammstadt“ gibt es ein Video, das zeigt, wie ein herkömmliches Fallrohr Regenwasser direkt in die Kanalisation leitet — es läuft automatisch, wenn Sie hinscrollen. Darüber finden Sie außerdem die animierte Grafik zum Wasserkreislauf mit 4 nummerierten Stationen." },
+      answer: "On 'The Sponge City' page there's a video of a conventional downspout draining rainwater straight into the sewer — it plays automatically when you scroll to it. Above it you'll also find the animated water-cycle graphic with 4 numbered stations." },
     { topic: "greetings", keys: ["hello", "hi", "hey", "hallo", "guten", "moin", "servus", "yo", "good morning", "good afternoon", "hii", "hola"],
-      answer: "Hallo! Ich bin der Sponge-Assistent. Fragen Sie mich alles zu The Urban Sponge — Leistungen, den kostenlosen Klima-Check, Terminbuchung, Kosten, Ablauf, Wartung — auf Deutsch oder Englisch. Schnelle Ideen finden Sie in den Chips unten!" },
+      answer: "Hello! I'm the Sponge Assistant. Ask me anything about The Urban Sponge — services, the free Climate Check, booking a call, costs, process, maintenance — in English or German. Quick ideas are in the chips below!" },
     { topic: "thanks", keys: ["thank", "danke", "thanks", "super", "toll", "great", "hilfreich", "helpful", "nice", "cool", "perfekt", "prima", "vielen dank"],
-      answer: "Gern geschehen! Wenn Sie den nächsten Schritt gehen wollen: buchen Sie ein kostenloses Beratungsgespräch auf der Seite „Kontakt“ oder starten Sie den kostenlosen Klima-Check." },
+      answer: "You're welcome! If you want to take the next step: book a free consultation call on the Contact page or start the free Climate Check quiz." },
     { topic: "about", keys: ["who", "about", "company", "team", "wer", "firma", "über uns", "who are you", "wer bist du", "bist du eine ki", "bist du echt", "real company", "echtes unternehmen", "ai", "künstliche intelligenz", "bot", "chatbot", "school", "schulprojekt", "fiktiv", "fictional"],
-      answer: "I'm the Sponge-Assistent — a rule-based chat running 100% in your browser (no data leaves your device). The Urban Sponge itself is a fictional company concept for a school project: a full-service climate adaptation company, 'Wir machen Städte zu Schwämmen.' Our About page shows mission, values, process and team.",
-      followup: "Ich kann nicht surfen oder lernen — aber ich kenne das ganze Konzept: Schwammstadt-Prinzip, Leistungen, Ablauf, Kosten, Risiken, Marketing. Fragen Sie!" },
+      answer: "I'm the Sponge Assistant — a rule-based chat running 100% in your browser (no data leaves your device). The Urban Sponge itself is a fictional company concept for a school project: a full-service climate adaptation company, 'Turning cities into sponges.' Our About page shows mission, values, process and team.",
+      followup: "I can't browse or learn — but I know the whole concept: sponge city principle, services, process, costs, risks, marketing. Ask away!" },
     { topic: "sponge city principle", keys: ["sponge city", "schwammstadt", "principle", "prinzip", "how does it work", "funktioniert", "was ist", "what is", "erklär", "explain"],
-      answer: "A sponge city works like a sponge: it retains, infiltrates, stores, evaporates and reuses rainwater locally instead of draining it away. Five principles: 1) Speicherung, 2) Versickerung, 3) Zwischenspeicherung, 4) Verdunstung, 5) Wiederverwendung. Try the interactive tabs and the + hotspots on the city photo on 'Die Schwammstadt' page!",
-      followup: "Konventionelle Städte leiten Regenwasser innerhalb von Minuten in die Kanalisation; eine Schwammstadt hält ihn vor Ort — das reduziert Überschwemmungen, speist das Grundwasser und kühlt die Straßen durch Verdunstung." },
+      answer: "A sponge city works like a sponge: it retains, infiltrates, stores, evaporates and reuses rainwater locally instead of draining it away. Five principles: 1) Retention, 2) Infiltration, 3) Storage, 4) Evaporation, 5) Reuse. Try the interactive tabs and the + hotspots on the city photo on 'The Sponge City' page!",
+      followup: "Conventional cities pipe rainwater to the sewer within minutes; a sponge city keeps it on site — reducing floods, recharging groundwater and cooling the streets via evaporation." },
     { topic: "retention", keys: ["retention", "retain", "zurückhalten", "speichern", "how much water", "wie viel wasser", "liter", "m³"],
-      answer: "Speicherung = holding rainwater on site temporarily. A green roof retains roughly 50–80% of annual rainfall (depending on substrate depth); swales and cisterns add storage. Use the rainwater calculator on the Climate Check page to estimate liters for your roof area!",
-      followup: "1 mm Regen auf 1 m² = 1 Liter. Ein 500-m²-Dach bei 600 mm Jahresniederschlag = 300.000 L/Jahr — ein Gründach kann etwa die Hälfte davon zurückhalten." },
+      answer: "Retention = holding rainwater on site temporarily. A green roof retains roughly 50–80% of annual rainfall (depending on substrate depth); swales and cisterns add storage. Use the rainwater calculator on the Climate Check page to estimate liters for your roof area!",
+      followup: "1 mm of rain on 1 m² = 1 liter. A 500 m² roof at 600 mm annual rainfall = 300,000 L/year — a green roof can retain about half of that." },
     { topic: "infiltration", keys: ["infiltration", "versickerung", "seep", "boden", "soil", "versickern", "grundwasser"],
-      answer: "Versickerung lets rainwater seep into the ground through permeable surfaces and planted swales, recharging groundwater. Best in sandy/gravelly soil; clay-heavy soil needs storage (cistern) + controlled overflow instead. We test soil during the site assessment.",
-      followup: "Durchlässige Pflaster versickern je nach Unterbau und Verschmutzung typischerweise 100–500 L/m² pro Stunde — die Pflege (Absaugen) hält sie leistungsfähig." },
+      answer: "Infiltration lets rainwater seep into the ground through permeable surfaces and planted swales, recharging groundwater. Best in sandy/gravelly soil; clay-heavy soil needs storage (cistern) + controlled overflow instead. We test soil during the site assessment.",
+      followup: "Permeable pavers typically infiltrate 100–500 L/m² per hour depending on sub-base and clogging — maintenance (vacuum sweeping) keeps them effective." },
     { topic: "storage", keys: ["storage", "speicher", "cistern", "zisterne", "tank", "fass", "tonne", "rain barrel", "reg barrel"],
-      answer: "Zwischenspeicherung sammelt Regenwasser in Zisternen/Tanks für die spätere Nutzung — hauptsächlich Bewässerung. Unser Beispiel-Campus plant eine 100-m³-Erdzisterne; eine einfache Regentonne am Fallrohr ist die kleine Einstiegsversion. Der Überlauf kann vor Ort versickern.",
-      followup: "Faustregel zur Dimensionierung: Speicher ≈ 5 % des jährlichen Dachabflusses für Bewässerung; größere Volumen für Toilettenspülung (wo zulässig)." },
+      answer: "Storage collects rainwater in cisterns/tanks for later reuse — mainly irrigation. Our example campus plans a 100 m³ underground cistern; a simple rain barrel at the downspout is the small starter version. Overflow can infiltrate locally.",
+      followup: "Sizing rule of thumb: storage ≈ 5% of annual roof runoff for irrigation use; larger volumes for toilet flushing (where permitted)." },
     { topic: "evaporation & cooling", keys: ["evaporation", "verdunstung", "cool", "kühlung", "heat", "hitze", "heat island", "wärmeinsel", "temperature", "temperatur", "co2", "co₂"],
-      answer: "Verdunstung und Pflanzentranspiration geben Wasser an die Luft ab und kühlen das Mikroklima — Gründächer, Bäume und Regengärten können Oberflächentemperaturen um mehrere Grad gegenüber Asphalt senken und Hitzeinseln reduzieren. Bäume spenden zusätzlich Schatten und filtern die Luft.",
-      followup: "Effekt: Gründächer können im Sommer oberflächlich 20–30 °C kühler sein als Bitumendächer — und senken den Kühlenergiebedarf im Gebäude." },
+      answer: "Evaporation and plant transpiration return water to the air and cool the microclimate — green roofs, trees and rain gardens can lower surface temperatures by several degrees vs. asphalt and reduce heat islands. Trees additionally shade and filter air.",
+      followup: "Measured effect: green roofs can be 20–30 °C cooler on the surface than bitumen roofs in summer — and cut cooling energy demand inside the building." },
     { topic: "reuse", keys: ["reuse", "wiederverwenden", "use", "nutzen", "bewässerung", "irrigation", "bewässern", "trinkwasser", "drinking water", "gießen", "toilet", "toilette", "spülen"],
-      answer: "Wiederverwendung: collected rainwater is used where drinking-water quality isn't needed — irrigation, plant watering, cleaning, toilet flushing (where locally permitted). It never enters the drinking water system: separate pipes, backflow protection, regular inspections.",
-      followup: "Einsparpotenzial: Allein die Bewässerung kann den Trinkwasserbedarf eines Grundstücks im Sommer um 30–50 % senken." },
+      answer: "Reuse: collected rainwater is used where drinking-water quality isn't needed — irrigation, plant watering, cleaning, toilet flushing (where locally permitted). It never enters the drinking water system: separate pipes, backflow protection, regular inspections.",
+      followup: "Savings potential: irrigation alone can cut a property's drinking water demand by 30–50% in summer." },
     { topic: "process", keys: ["process", "ablauf", "phase", "phasen", "projektablauf", "how do you work", "wie arbeitet ihr", "schritt", "steps", "next steps"],
-      answer: "Five phases: 1) Site assessment, 2) Individual planning, 3) Project coordination (budget, schedule, permits, partners), 4) Umsetzung by our team + specialist partners, 5) Maintenance & monitoring with documented KPIs. See the timeline on the About page.",
-      followup: "Zeitplan: typischerweise wenige Monate von der Analyse bis zur Fertigstellung, je nach Umfang und Genehmigungen. Meilenstein-basierte Abrechnung hält Sie auf dem Laufenden." },
+      answer: "Five phases: 1) Site assessment, 2) Individual planning, 3) Project coordination (budget, schedule, permits, partners), 4) Implementation by our team + specialist partners, 5) Maintenance & monitoring with documented KPIs. See the timeline on the About page.",
+      followup: "Timeline: typically a few months from assessment to completion, depending on scope and permits. Milestone-based billing keeps you in control." },
     { topic: "timeline", keys: ["timeline", "dauer", "how long", "wie lange", "zeit", "zeitsparen", "schnell", "fast", "quick"],
       answer: "A small measure (rain barrel, one swale) can be done in days; a full campus transformation typically takes a few months including permits. Your free Climate Check includes a realistic schedule for your property." },
     { topic: "funding", keys: ["funding", "subsid", "förderung", "fördermittel", "grant", "bank", "finanzierung", "loan", "kredit", "zuschuss", "kfw"],
       answer: "Financing options: 1) own capital, 2) bank loan (e.g. KfW programs for climate adaptation where eligible), 3) public funding/grants for municipalities and companies. We help identify eligible programs — but our model doesn't depend on subsidies.",
-      followup: "Tipp: Kommunen gewähren oft geringere Abwassergebühren für entsiegelte/versickernde Flächen — das allein kann einen Teil des Projekts refinanzieren." },
+      followup: "Tip: municipalities often have stormwater fee reductions for unsealed/infiltrating areas — that alone can refinance part of the project." },
     { topic: "legal & safety", keys: ["legal", "recht", "permit", "genehmigung", "regulation", "rules", "vorgaben", "safe", "sicher", "gesundheit", "health", "hygiene", "trinkwasser", "keim", "bacteria", "mücken", "mosquito", "pests", "geruch", "smell"],
       answer: "Rainwater reuse is legal and safe when planned correctly: only non-potable uses, drinking water never mixed in, backflow protection, covered cisterns (no mosquitoes — and swales are designed to drain within 24–48 h so no standing water), regular inspection. We handle all compliance checks in planning.",
-      followup: "Stehendes Wasser ist das Mückenrisiko — deshalb müssen Mulden schnell ablaufen und Zisternen dicht sein. Das prüfen wir in der Wartung." },
+      followup: "Standing water is the mosquito risk — that's why swales must drain quickly and cisterns are sealed. We check this in maintenance." },
     { topic: "winter", keys: ["winter", "frost", "winterfest", "januar", "schnee", "snow", "eis"],
-      answer: "Die Systeme sind frostsicher geplant: Zisternen und Leitungen liegen unter der Frostgrenze, Gründächer nutzen robuste Sedum-Pflanzen, Mulden laufen leer. Wartungsverträge beinhalten saisonale Kontrollen — und Schwammstadt-Maßnahmen helfen sogar im Winter, weil versiegelte Flächen weniger eisigen Abfluss produzieren." },
+      answer: "Systems are designed frost-proof: cisterns and pipes sit below the frost line, green roofs use hardy sedum, swales drain. Maintenance contracts include seasonal checks — and sponge measures actually help in winter by reducing icy runoff from sealed surfaces." },
     { topic: "monitoring & KPIs", keys: ["monitoring", "monitor", "measure", "messen", "impact", "kpi", "report", "bericht", "dokumentation", "nachweis", "proof", "evidence", "beweis"],
-      answer: "We monitor and document: rainwater retention & reuse (m³), greened/unsealed areas (m²), vegetation development, runoff reduction. Delivered as an annual project report — ready for ESG/CSRD and sustainability communication. See the KPI table on the Projekte page.",
-      followup: "Referenz-Campus: 2.000 m² entsiegelt, 1.500 m² Gründach, 100 m³ Speicher — alles messbar und berichtet." },
+      answer: "We monitor and document: rainwater retention & reuse (m³), greened/unsealed areas (m²), vegetation development, runoff reduction. Delivered as an annual project report — ready for ESG/CSRD and sustainability communication. See the KPI table on the Projects page.",
+      followup: "Example reference campus: 2,000 m² unsealed, 1,500 m² green roof, 100 m³ storage — all measurable and reported." },
     { topic: "competitors & USP", keys: ["competitor", "wettbewerb", "alternative", "vs", "difference", "unterscheid", "unique", "usp", "warum ihr", "why you", "best", "beste"],
-      answer: "Wettbewerber sind GaLaBauer, Tiefbauer, Gründach-Spezialisten oder Berater — jeder macht ein Stück. Unser Unterschied: komplettes Projektmanagement aus einer Hand, maßgeschneiderte Konzepte pro Grundstück und messbare, dokumentierte Wirkung. Kein Greenwashing — jede Aussage ist KPI-basiert.",
-      followup: "Unsere 3 zentralen Argumente: 1) Klimaresilienz, 2) wirtschaftlicher Nutzen, 3) nachhaltige Reputation — mit Belegen." },
+      answer: "Competitors are landscapers, civil engineers, green-roof specialists or consultants — each doing one piece. Our difference: complete project management from one provider, tailor-made concepts per property, and measurable, documented impact. No greenwashing — every claim is backed by KPIs.",
+      followup: "Our 3 central arguments: 1) climate resilience, 2) economic value, 3) sustainable reputation — with evidence." },
     { topic: "greenwashing", keys: ["greenwashing", "green washing", "lügen", "vertrauen", "trust", "credible", "glaubwürdig", "nachhaltig wirklich"],
-      answer: "Wir machen kein Greenwashing: Jede Umweltaussage ist durch gemessene KPIs belegt und in Projektberichten dokumentiert — keine vagen Slogans, keine ungeprüften Zahlen. Das schützt Ihre Reputation ebenso wie unsere." },
+      answer: "We don't do greenwashing: every environmental claim is backed by measured KPIs and documented in project reports — no vague slogans, no unverified figures. That protects your reputation as much as ours." },
     { topic: "social media", keys: ["social", "instagram", "linkedin", "tiktok", "youtube", "follow", "folgen"],
-      answer: "Folgen Sie uns auf Instagram, LinkedIn und TikTok (@theurbansponge) — Projektfotos, Vorher-Nachher-Vergleiche und kurze Erklärungen zum Schwammstadt-Prinzip. Links are in the footer of every page!" },
+      answer: "Follow us on Instagram, LinkedIn and TikTok (@theurbansponge) — project photos, before/after sliders, short explainers of the sponge city principle. Links are in the footer of every page!" },
     { topic: "projects & gallery", keys: ["gallery", "projekte", "examples", "beispiele", "referenz", "referenzen", "portfolio", "reference", "case", "case study", "before after", "vorher nachher"],
-      answer: "See the 'Projekte' page: filterable gallery (municipalities / businesses / developers), an interactive before-after slider with KPI chips, and the Firmen-Schwamm-Campus example with measures, illustrative costs and expected benefits.",
-      followup: "Der Schieber zeigt die Campus-Verwandlung: versiegelter Parkplatz → Gründächer, Mulden, Zisterne, Bäume." },
+      answer: "See the 'Projects' page: filterable gallery (municipalities / businesses / developers), an interactive before-after slider with KPI chips, and the Corporate Sponge Campus example with measures, illustrative costs and expected benefits.",
+      followup: "The slider shows the campus transformation: sealed parking → green roofs, swales, cistern, trees." },
     { topic: "interactive map", keys: ["explore", "interactive", "grafik", "illustration", "karte", "map", "plus", "hotspot", "klick", "click", "stadtbild", "city image"],
-      answer: "On 'Die Schwammstadt' page: click the + hotspots on the city photo (green roof, downpipe/cistern, rain garden, permeable street, trees, facade, rain barrel) to see what each measure does — plus the animated water-cycle graphic and the rain overlay!" },
+      answer: "On 'The Sponge City' page: click the + hotspots on the city photo (green roof, downpipe/cistern, rain garden, permeable street, trees, facade, rain barrel) to see what each measure does — plus the animated water-cycle graphic and the rain overlay!" },
     { topic: "quiz", keys: ["quiz", "fragebogen", "test", "check yourself", "selbsttest", "10 fragen", "questions"],
-      answer: "Take the interactive 10-question Climate Check quiz ('Kostenloser Klima-Check' in the menu): instant on-device score (0–100) and your top 3 recommended measures — green roofs, swales, harvesting, depaving or trees, based on your answers. No data is sent anywhere.",
-      followup: "Unter dem Quiz finden Sie außerdem den Regenwasser-Rechner: Dachfläche, versiegelte Fläche und Niederschlag per Schieberegler einstellen und Liter pro Jahr ablesen." },
+      answer: "Take the interactive 10-question Climate Check quiz ('Free Climate Check' in the menu): instant on-device score (0–100) and your top 3 recommended measures — green roofs, swales, harvesting, depaving or trees, based on your answers. No data is sent anywhere.",
+      followup: "Below the quiz you'll also find the rainwater calculator: slide roof area, sealed area and rainfall to see liters per year." },
     { topic: "partners", keys: ["partner", "architekt", "architect", "ingenieur", "subcontractor", "zulieferer", "kooperation", "cooperation"],
-      answer: "Wir arbeiten mit Architekten, Ingenieurbüros und qualifizierten Baupartnern zusammen — und koordinieren alles für Sie. Ein Ansprechpartner, eine Verantwortung, meilensteinbasierte Abrechnung." },
+      answer: "We cooperate with architects, engineering offices and qualified construction partners — and coordinate them all for you. One contact, one responsibility, milestone-based billing." },
     { topic: "start small", keys: ["pilot", "klein", "small", "start small", "anfangen", "beginnen", "cheap", "günstig", "affordable", "wenig budget", "low budget", "first step", "erster schritt"],
-      answer: "Ein guter Start ist eine einzelne Maßnahme: ein Regengarten, ein Dachabschnitt oder eine Zisterne — schnell sichtbare Wirkung, dann Schritt für Schritt erweitern. Sogar eine Regentonne am Fallrohr senkt sichtbar den Trinkwasserverbrauch für Ihren Garten." },
+      answer: "A good start is a single measure: one rain garden, a roof section or a cistern — visible impact fast, then expand step by step. Even a rain barrel at the downspout visibly cuts drinking water use for your garden." },
     { topic: "insurance & risk", keys: ["insurance", "versicherung", "schaden", "damage", "flood", "überschwemmung", "hochwasser", "risiko", "risk", "haftung", "liability"],
       answer: "Sponge measures reduce flood and heat damage risk on your property — swales and cisterns absorb heavy-rain peaks that would otherwise overflow the sewer. We document the risk reduction for your insurer. (Fictional concept: no real policies.)" },
     { topic: "biodiversity", keys: ["biodiversity", "biodiversität", "tiere", "insekten", "bienen", "vögel", "natur", "animals", "pollinators"],
-      answer: "Gründächer, Regengärten und Stadtbäume schaffen Lebensraum für Insekten, Bienen und Vögel — heimische Bepflanzung maximiert die Biodiversität. In jedes Konzept integrieren wir Pflanzpläne mit regionalen Arten." },
+      answer: "Green roofs, rain gardens and urban trees create habitat for insects, bees and birds — native planting maximizes biodiversity. We include planting plans with regional species in every concept." },
     { topic: "property value", keys: ["property value", "wert", "immobilienwert", "value", "wertsteigerung", "rent", "miete", "attractive", "attraktiv", "mieter"],
-      answer: "Klimaangepasste Immobilien sind attraktiver: kühlere Innenhöfe, niedrigere Nebenkosten, dokumentierte Nachhaltigkeit — Mieter und Käufer achten zunehmend darauf. Grünflächen steigern den wahrgenommenen Immobilienwert." },
+      answer: "Climate-adapted properties are more attractive: cooler courtyards, lower ancillary costs, documented sustainability — tenants and buyers increasingly pay attention to that. Green spaces raise perceived property value." },
     { topic: "weather", keys: ["weather", "regen", "rain today", "wetter heute", "regnet", "forecast", "wettervorhersage"],
-      answer: "Ich kann das aktuelle Wetter nicht prüfen — aber genau darum geht es in der Schwammstadt: Was auch immer fällt, wir halten es lokal zurück, speichern und verwenden es, statt dass die Straßen überflutet werden." },
+      answer: "I can't check live weather — but that's exactly the point of a sponge city: whatever falls, we retain, store and reuse it locally instead of flooding the streets." },
     { topic: "inspiration", keys: ["berlin", "regenwasseragentur", "vergleich", "inspiration", "inspiriert", "rwa"],
-      answer: "Unsere Seite ist von der Berliner Regenwasseragentur (regenwasseragentur.berlin/schwammstadt) inspiriert, um das Schwammstadt-Prinzip zu erklären — dieselbe Idee: Regenwasser in der Stadt halten. The Urban Sponge is a fictional full-service company with its own brand and commercial focus." },
+      answer: "Our site is inspired by the Berlin Rainwater Agency (regenwasseragentur.berlin/schwammstadt) for explaining the sponge city principle — same idea: keep rainwater in the city. The Urban Sponge is a fictional full-service company with its own brand and commercial focus." },
     { topic: "bye", keys: ["bye", "tschüss", "ciao", "bis dann", "pfiat", "see you", "byebye", "good night", "gute nacht"],
-      answer: "Tschüss! Machen Sie den nächsten Schritt: buchen Sie ein kostenloses Beratungsgespräch auf der Seite „Kontakt“ oder starten Sie den kostenlosen Klima-Check. Wir machen Städte zu Schwämmen — Grundstück für Grundstück." },
+      answer: "Bye! Take the next step: book a free consultation call on the Contact page or start the free Climate Check. Turning cities into sponges — one property at a time." },
     { topic: "joke", keys: ["joke", "witz", "lustig", "funny", "lach", "smile", "smile"],
-      answer: "Warum ging der Schwamm zur Schule? Um ein kleiner „Aufsauger“ zu werden! Aber jetzt im Ernst — haben Sie eine echte Frage zu Schwammstädten?" },
+      answer: "Why did the sponge go to school? To become a little 'absorb-er'! Now seriously — any real question about sponge cities?" },
     { topic: "navigation", keys: ["where", "page", "menu", "navigate", "wo finde", "seite", "wo ist", "\u00fcbersicht", "overview", "sitemap"],
-      answer: "Navigation: Start, Die Schwammstadt (Prinzip + interaktives Foto), Unsere Lösungen, Projekte (Galerie + Vorher/Nachher), Kunden, Erfahrungen, Über uns (Prozess + Team + FAQ), Kontakt (Formular + Buchung), Kostenloser Klima-Check (Quiz + Rechner), One-Pager (PDF in der Fußzeile). Nutzen Sie einfach das Menü oben!",
-      followup: "Tipp: Die Fußzeile auf jeder Seite verlinkt alles, inklusive des druckbaren One-Pager-PDFs." },
+      answer: "Navigation: Home (start), The Sponge City (principle + interactive photo), Our Solutions, Projects (gallery + before/after), Customers, Experiences, About Us (process + team + FAQ), Contact (form + booking), Free Climate Check (quiz + calculator), One-Pager (PDF in the footer). Just use the menu at the top!",
+      followup: "Tip: the footer on every page links everything, including the printable one-pager PDF." },
     { topic: "capabilities", keys: ["what can you do", "help", "hilfe", "kannst du", "funktionsumfang", "what do you know", "was wei\u00dft du", "was kannst du"],
-      answer: "I can explain: the sponge city principle & its 5 principles, our 5 Leistungskategorien, the project process (5 phases), costs & funding, maintenance & monitoring, legal/safety, target groups, competitors/USPs, ESG/KPIs, booking a call, the quiz & calculator. In English or German!",
-      followup: "Bester Einstieg: fragen Sie „Was ist eine Schwammstadt?“ oder „Was kostet ein Gründach?“" },
+      answer: "I can explain: the sponge city principle & its 5 principles, our 5 service categories, the project process (5 phases), costs & funding, maintenance & monitoring, legal/safety, target groups, competitors/USPs, ESG/KPIs, booking a call, the quiz & calculator. In English or German!",
+      followup: "Best start: ask 'What is a sponge city?' or 'How much does a green roof cost?'" },
     { topic: "mood", keys: ["how are you", "wie geht", "alles gut", "wie gehts", "gut drauf"],
-      answer: "Danke, mir geht es prächtig \u2014 voll aufgeladen und bereit, Fragen aufzusaugen! Wie kann ich Ihnen helfen?" }
+      answer: "Thanks, I'm doing great \u2014 fully charged and ready to absorb questions! How can I help you today?" }
   ];
-  var fallback = "Gute Frage! Ich helfe Ihnen bei: Was eine Schwammstadt ist, unseren fünf Leistungen, dem kostenlosen Klima-Check, Kosten & Förderung, Projektablauf, Wartung & Monitoring, Recht & Sicherheit, Zielgruppen, Wettbewerbern und Kontakt. Probieren Sie auch den FAQ-Bereich auf der Seite „Über uns“ — oder fragen Sie mich auf Deutsch!";
+  var fallback = "Good question! I can help with: what a sponge city is, our five services, the free Climate Check, costs & funding, the project process, maintenance & monitoring, legal & safety, target groups, competitors, and contact. Also try the FAQ section on the About page — or ask me in German!";
 
   function addMsg(text, who) {
     var div = document.createElement("div");
     div.className = "chat-msg " + who;
     div.textContent = text;
-    chatNachrichts.appendChild(div);
-    chatNachrichts.scrollTop = chatNachrichts.scrollHeight;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   }
   var lastRule = null;
   var lastEntities = {};
@@ -459,7 +459,7 @@
       /* personalize with numbers the user mentioned */
       if (lastEntities.area && (best.rule.topic === "retention" || best.rule.topic === "costs" || best.rule.topic === "sponge city principle")) {
         var rain = lastEntities.rain || 600;
-        ans += " For your " + Math.round(lastEntities.area).toLocaleString("en-US") + " m² at ~" + rain + " mm/Jahr — das sind etwa " + Math.round(lastEntities.area * rain).toLocaleString("en-US") + " Liter Regen pro Jahr — probieren Sie den Rechner auf der Klima-Check-Seite aus!";
+        ans += " For your " + Math.round(lastEntities.area).toLocaleString("en-US") + " m² at ~" + rain + " mm/yr that is about " + Math.round(lastEntities.area * rain).toLocaleString("en-US") + " L of rain per year — try the calculator on the Climate Check page!";
       }
       return ans;
     }
@@ -487,21 +487,21 @@
     var thinking = document.createElement("div");
     thinking.className = "chat-msg bot thinking";
     thinking.innerHTML = '<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>';
-    chatNachrichts.appendChild(thinking);
-    chatNachrichts.scrollTop = chatNachrichts.scrollHeight;
+    chatMessages.appendChild(thinking);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
     var delay = 1000 + Math.random() * 2000; /* 1–3 s "thinking" */
     setTimeout(function () {
       thinking.classList.remove("thinking");
       thinking.textContent = botAnswer(text);
-      chatNachrichts.scrollTop = chatNachrichts.scrollHeight;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }, delay);
   }
-  if (chatFab && chatPanel && chatClose && chatForm && chatText && chatNachrichts && chatChips) {
+  if (chatFab && chatPanel && chatClose && chatForm && chatText && chatMessages && chatChips) {
     chatFab.addEventListener("click", function () {
       var opening = !chatPanel.classList.contains("is-open");
       chatPanel.classList.toggle("is-open", opening);
-      if (opening && chatNachrichts.children.length === 0) {
-        addMsg("Hi! I'm the Sponge-Assistent. Ask me anything about The Urban Sponge — services, free Climate Check, costs, projects…", "bot");
+      if (opening && chatMessages.children.length === 0) {
+        addMsg("Hi! I'm the Sponge Assistant. Ask me anything about The Urban Sponge — services, free Climate Check, costs, projects…", "bot");
       }
       if (opening) { chatText.focus(); }
     });
@@ -527,61 +527,61 @@
     });
   }
 
-  /* Kostenloser Klima-Check quiz (on-device evaluation, no external API) */
+  /* Free Climate Check quiz (on-device evaluation, no external API) */
   var quizCard = document.getElementById("quizCard");
   if (quizCard) {
     var MEASURES = {
-      greenroof: "Gründächer — retain rainwater on the roof and cool the building",
-      swale: "Regengärten & Mulden — sammeln und versickern Abfluss lokal",
-      harvest: "Regenwassernutzung & Zisternen — speichern Regenwasser für Bewässerung und Wiederverwendung",
+      greenroof: "Green Roofs — retain rainwater on the roof and cool the building",
+      swale: "Rain Gardens & Bioswales — collect and infiltrate runoff locally",
+      harvest: "Rainwater Harvesting & Cisterns — store rainwater for irrigation and reuse",
       depave: "Permeable Surfaces & Depaving — let sealed areas infiltrate again",
-      trees: "Urbane Grüne Infrastruktur — Bäume und Grün gegen Hitzeinseln"
+      trees: "Urban Green Infrastructure — trees and greenery against heat islands"
     };
     var QUESTIONS = [
-      { q: "Welche Art von Grundstück ist es?", opts: [
-        { label: "Firmen-Campus / Gewerbestandort", tags: { harvest: 2, greenroof: 2, depave: 2, trees: 1 } },
-        { label: "Kommunales Gebäude / öffentlicher Raum", tags: { swale: 2, depave: 2, trees: 2 } },
-        { label: "Wohngebäude / Quartier", tags: { greenroof: 2, swale: 1, harvest: 2, trees: 2 } },
-        { label: "Sonstiges / Mischnutzung", tags: { swale: 1, depave: 1, trees: 1, harvest: 1 } } ] },
-      { q: "Ungefähre Gesamtfläche des Grundstücks?", opts: [
+      { q: "What type of property is it?", opts: [
+        { label: "Company campus / commercial site", tags: { harvest: 2, greenroof: 2, depave: 2, trees: 1 } },
+        { label: "Municipal building / public space", tags: { swale: 2, depave: 2, trees: 2 } },
+        { label: "Residential building / district", tags: { greenroof: 2, swale: 1, harvest: 2, trees: 2 } },
+        { label: "Other / mixed use", tags: { swale: 1, depave: 1, trees: 1, harvest: 1 } } ] },
+      { q: "Approximate total area of the property?", opts: [
         { label: "Under 1,000 m²", tags: { greenroof: 1, harvest: 2 } },
         { label: "1,000 – 5,000 m²", tags: { depave: 1, swale: 2, greenroof: 1 } },
         { label: "5,000 – 20,000 m²", tags: { depave: 2, swale: 2, harvest: 2, greenroof: 2, trees: 1 } },
         { label: "Over 20,000 m²", tags: { depave: 2, swale: 2, harvest: 2, greenroof: 2, trees: 2 } } ] },
-      { q: "Wie viel der Fläche ist versiegelt (Asphalt, Beton, Pflaster)?", opts: [
+      { q: "How much of the area is sealed (asphalt, concrete, paving)?", opts: [
         { label: "Almost everything", tags: { depave: 3, swale: 2 } },
-        { label: "Gemischt versiegelt und grün", tags: { depave: 2, trees: 2 } },
-        { label: "Überwiegend schon grün", tags: { trees: 1, greenroof: 1 } } ] },
-      { q: "Gibt es bereits ein Gründach?", opts: [
+        { label: "Mixed sealed and green", tags: { depave: 2, trees: 2 } },
+        { label: "Mostly green already", tags: { trees: 1, greenroof: 1 } } ] },
+      { q: "Is there a green roof already?", opts: [
         { label: "No", tags: { greenroof: 3 } },
         { label: "Planned", tags: { greenroof: 1 } },
         { label: "Yes, one or more", tags: { greenroof: 0, harvest: 1 } } ] },
-      { q: "Wohin fließt das Regenwasser heute?", opts: [
-        { label: "Direkt in die Kanalisation", tags: { harvest: 3, swale: 3, greenroof: 2, depave: 2 } },
+      { q: "Where does rainwater go today?", opts: [
+        { label: "Straight into the sewer", tags: { harvest: 3, swale: 3, greenroof: 2, depave: 2 } },
         { label: "Partially retained", tags: { harvest: 2, swale: 2 } },
-        { label: "Bereits gesammelt und wiederverwendet", tags: { harvest: 0, swale: 1 } } ] },
-      { q: "Überflutungen oder Wasserschäden bei Starkregen?", opts: [
+        { label: "Already harvested and reused", tags: { harvest: 0, swale: 1 } } ] },
+      { q: "Flooding or water damage during heavy rain?", opts: [
         { label: "Often", tags: { swale: 3, depave: 3, harvest: 2 } },
         { label: "Sometimes", tags: { swale: 2, depave: 2, harvest: 1 } },
         { label: "Rarely / never", tags: { trees: 1, greenroof: 1 } } ] },
-      { q: "Wie stark ist das Sommerhitze-Problem auf dem Grundstück?", opts: [
+      { q: "How strong is the summer heat problem on the property?", opts: [
         { label: "Very strong", tags: { trees: 3, greenroof: 2, swale: 1 } },
         { label: "Noticeable", tags: { trees: 2, greenroof: 1 } },
         { label: "Hardly any", tags: { trees: 1 } } ] },
-      { q: "Kennen Sie die Boden- / Entwässerungsverhältnisse?", opts: [
+      { q: "Do you know the soil / drainage conditions?", opts: [
         { label: "Unknown", tags: { harvest: 2, swale: 1 } },
         { label: "Permeable soil", tags: { swale: 3, depave: 2 } },
-        { label: "Lehmig / schlecht entwässernd", tags: { harvest: 3, greenroof: 1 } } ] },
-      { q: "Ungefähres Projektbudget?", opts: [
+        { label: "Clay-heavy / poorly draining", tags: { harvest: 3, greenroof: 1 } } ] },
+      { q: "Rough project budget?", opts: [
         { label: "Under €100,000", tags: { harvest: 1, depave: 1 } },
         { label: "€100,000 – €500,000", tags: { swale: 1, depave: 2, greenroof: 1 } },
         { label: "Over €500,000", tags: { greenroof: 2, depave: 2, harvest: 2, swale: 2, trees: 2 } },
         { label: "Not sure yet", tags: { harvest: 1, swale: 1 } } ] },
-      { q: "Ihr Hauptziel?", opts: [
+      { q: "Your main goal?", opts: [
         { label: "Flood protection", tags: { swale: 3, depave: 2, harvest: 1 } },
         { label: "Reduce heat", tags: { trees: 3, greenroof: 2 } },
         { label: "Save water & costs", tags: { harvest: 3, greenroof: 1 } },
-        { label: "ESG / Nachhaltigkeitsimage", tags: { trees: 2, greenroof: 2, harvest: 1 } } ] }
+        { label: "ESG / sustainability image", tags: { trees: 2, greenroof: 2, harvest: 1 } } ] }
     ];
     var quizIdx = 0;
     var quizTags = {};
@@ -625,7 +625,7 @@
       for (var t in quizTags) { totalTags += quizTags[t]; }
       document.getElementById("quizScore").textContent = Math.min(100, Math.round(totalTags * 100 / 64));
       var ranked = Object.keys(quizTags).sort(function (a, b) { return quizTags[b] - quizTags[a]; }).slice(0, 3);
-      var list = document.getElementById("quizMaßnahmes");
+      var list = document.getElementById("quizMeasures");
       list.innerHTML = "";
       ranked.forEach(function (t) {
         var li = document.createElement("li");
@@ -658,18 +658,18 @@
     renderQuestion();
   }
 
-  /* Erfahrungen: rotate 3 random testimonials on every page load */
+  /* Experiences: rotate 3 random testimonials on every page load */
   var testiGrid = document.getElementById("testiGrid");
   if (testiGrid) {
     var TESTIMONIALS = [
       { q: "The Climate Check alone was worth it — and the campus transformation exceeded every expectation. Our parking areas finally cool down in summer, and the impact report made our ESG filing easy.", i: "MK", n: "Martina K.", r: "Head of Facilities, logistics company (Berlin)" },
       { q: "One provider for everything — planning, construction, maintenance. No contractor chaos, no surprises. The rainwater cistern paid for itself faster than projected.", i: "JB", n: "Jonas B.", r: "Managing Director, property developer" },
-      { q: "Unser Bürodach ist jetzt ein grünes Paradies, und die gemessene Abflussreduktion ist schwarz auf weiß dokumentiert. Unsere Mieter lieben es — die Leerstandsquote ist gesunken.", i: "AS", n: "Ayla S.", r: "Asset Manager, office portfolio" },
-      { q: "Professionell vom ersten Anruf bis zum Abschlussbericht. Der 5-Phasen-Prozess war in jedem Schritt transparent — genau das, was wir für unsere Vorstandspräsentation brauchten.", i: "TW", n: "Thomas W.", r: "COO, manufacturing company" },
+      { q: "Our office roof is now a green retreat, and the measured runoff reduction is documented black on white. Our tenants love it — vacancy is down.", i: "AS", n: "Ayla S.", r: "Asset Manager, office portfolio" },
+      { q: "Professional from the first call to the final report. The 5-phase process was transparent at every step — exactly what we needed for our board presentation.", i: "TW", n: "Thomas W.", r: "COO, manufacturing company" },
       { q: "They unsealed 2,000 m² of our parking lot and installed a 100 m³ cistern. Measurable, documented, on schedule. Our employees notice the cooler microclimate every summer.", i: "LK", n: "Lena K.", r: "Facility Manager, tech campus" },
-      { q: "Der Wartungsvertrag ist das Beste — unsere Gründächer werden bis heute zweimal jährlich inspiziert und der Bericht kommt automatisch. Echte langfristige Partnerschaft.", i: "RH", n: "Robert H.", r: "Real estate investor" },
-      { q: "Wir haben drei Anbieter verglichen. The Urban Sponge war der einzige mit messbaren KPIs und einem Festpreisangebot. Die Entscheidung war leicht.", i: "SB", n: "Sandra B.", r: "Head of Sustainability, retail group" },
-      { q: "Unser neues Wohnquartier bekam Regengärten und Grünachsen — das Vertriebsteam nutzt die Schwammstadt-Geschichte bei jeder Besichtigung. Es verkauft sich.", i: "DM", n: "David M.", r: "Projektleiter, Wohnungsbauentwickler" },
+      { q: "The maintenance contract is the best part — they still inspect our green roofs twice a year and send the report automatically. True long-term partnership.", i: "RH", n: "Robert H.", r: "Real estate investor" },
+      { q: "We compared three providers. The Urban Sponge was the only one offering measurable KPIs and a fixed-price proposal. Decision was easy.", i: "SB", n: "Sandra B.", r: "Head of Sustainability, retail group" },
+      { q: "Our new residential district got rain gardens and green corridors — the sales team uses the sponge city story in every viewing. It sells.", i: "DM", n: "David M.", r: "Project Lead, housing developer" },
       { q: "When it rains, I drive Porsche.", i: "AS", n: "Arda S.", r: "Cyborg" }
     ];
     var pool = TESTIMONIALS.slice();
@@ -718,14 +718,14 @@
     if (e.persisted) { hideSplash(); }
   });
 
-  /* Helles / dunkles Design toggle (persisted) */
+  /* Light / dark theme toggle (persisted) */
   var themeBtn = document.getElementById("themeToggle");
   var rootEl = document.documentElement;
   function currentTheme() { return rootEl.dataset.theme === "light" ? "light" : "dark"; }
   function applyTheme(t) {
     if (t === "light") { rootEl.dataset.theme = "light"; }
     else { delete rootEl.dataset.theme; }
-    try { localZwischenspeicherung.setPosten("us-theme", t); } catch (e) {}
+    try { localStorage.setItem("us-theme", t); } catch (e) {}
   }
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
@@ -733,7 +733,7 @@
     });
   }
 
-  /* Regenwasser-Rechner (illustrative, on-device) */
+  /* Rainwater calculator (illustrative, on-device) */
   var calcRoof = document.getElementById("calcRoof");
   if (calcRoof) {
     var calcSeal = document.getElementById("calcSeal");
@@ -791,7 +791,7 @@
 
 /* ============================================================
    BOOKING WIDGET v2 — full booking mask: day, time slot,
-   consultant, topic, details. Demo: localZwischenspeicherung only.
+   consultant, topic, details. Demo: localStorage only.
    ============================================================ */
 (function () {
   "use strict";
@@ -808,15 +808,15 @@
   var doneEl = document.getElementById("bookingDone");
   var doneText = document.getElementById("bookingDoneText");
   var nameEl = document.getElementById("bookingName");
-  var emailEl = document.getElementById("bookingE-Mail");
-  var phoneEl = document.getElementById("bookingTelefon");
-  var topicEl = document.getElementById("bookingThema");
+  var emailEl = document.getElementById("bookingEmail");
+  var phoneEl = document.getElementById("bookingPhone");
+  var topicEl = document.getElementById("bookingTopic");
   var msgEl = document.getElementById("bookingMsg");
 
   var STAFF = [
     { i: "LK", n: "Lea Krause", r: "Managing Director" },
     { i: "MT", n: "Markus Tran", r: "Planning & Engineering" },
-    { i: "SB", n: "Sara Braun", r: "Construction & Umsetzung" },
+    { i: "SB", n: "Sara Braun", r: "Construction & Implementation" },
     { i: "JD", n: "Jonas Dietrich", r: "Maintenance & Monitoring" }
   ];
   var SLOT_TIMES = [];
@@ -923,11 +923,11 @@
       created: new Date().toISOString()
     };
     try {
-      var all = JSON.parse(localZwischenspeicherung.getPosten("us-bookings") || "[]");
+      var all = JSON.parse(localStorage.getItem("us-bookings") || "[]");
       all.push(appt);
-      localZwischenspeicherung.setPosten("us-bookings", JSON.stringify(all));
+      localStorage.setItem("us-bookings", JSON.stringify(all));
     } catch (e) {}
-    doneText.textContent = "Hello " + name + ", Ihr Beratungsgespr\u00e4ch ist angefragt f\u00fcr " + appt.day + " at " + appt.time +
+    doneText.textContent = "Hello " + name + ", your consultation call is requested for " + appt.day + " at " + appt.time +
       " with " + appt.staff + " (topic: " + appt.topic.toLowerCase() + "). A calendar invite would normally be sent to " + email + ".";
     formEl.hidden = true; slotsEl.hidden = true; staffEl.hidden = true;
     doneEl.hidden = false;
